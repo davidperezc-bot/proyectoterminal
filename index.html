@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RestaurantApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav class="nav" id="mainNav">
+    <a class="nav-brand" onclick="showPage('home')">🍽 RestaurantApp</a>
+    <div class="nav-links" id="navLinks">
+      <a onclick="showPage('home')">Inicio</a>
+      <a onclick="showPage('restaurants')">Restaurantes</a>
+      <span id="navUser" class="nav-user hidden"></span>
+      <a class="btn-nav" onclick="showPage('login')" id="navLogin">Iniciar sesión</a>
+      <a class="btn-nav btn-nav-ghost" onclick="showPage('register')" id="navRegister">Registrarse</a>
+      <a class="btn-nav btn-logout hidden" onclick="logout()" id="navLogout">Cerrar sesión</a>
+    </div>
+    <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+  </nav>
+
+  <!-- ═══ PÁGINAS ═══ -->
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <section class="hero">
+
+    <div class="hero-slider">
+
+        <div class="slide active"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+        <div class="slide"></div>
+
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-inner">
+
+        <p class="hero-tag">
+            🍴 RESTAURANTAPP
+        </p>
+
+        <h1 class="hero-title">
+            Descubre los mejores
+            <br>
+            restaurantes
+        </h1>
+
+        <p class="hero-sub">
+
+            Encuentra restaurantes, conoce sus platillos,
+            descubre recomendaciones gastronómicas,
+            consulta reseñas y vive una experiencia culinaria.
+
+        </p>
+
+        <div class="hero-actions">
+
+            <button class="btn-primary"
+                onclick="showPage('restaurants')">
+
+                Explorar Restaurantes
+
+            </button>
+
+            <button class="btn-outline"
+                onclick="showPage('register')">
+
+                Crear Cuenta
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="search-section">
+
+    <div class="container">
+
+        <span class="section-mini">
+            ENCUENTRA TU COMIDA FAVORITA
+        </span>
+
+        <h2 class="search-title">
+            ¿Qué deseas comer hoy?
+        </h2>
+
+        <p class="search-description">
+            Busca restaurantes, platillos o categorías y descubre nuevas experiencias gastronómicas.
+        </p>
+
+        <div class="search-wrapper">
+
+            <span class="search-icon">🔍</span>
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Pizza, Sushi, Tacos, Hamburguesas..."
+                oninput="filterRestaurants()">
+
+            <button class="search-button">
+
+                Buscar
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="categories">
+
+<div class="container">
+
+<span class="section-mini">
+
+EXPLORA POR CATEGORÍA
+
+</span>
+
+<h2 class="section-title">
+
+¿Qué se te antoja hoy?
+
+</h2>
+
+<div class="category-grid">
+
+<div class="category-card" onclick="filterCategory('Pizza')">
+
+<div class="category-icon">🍕</div>
+
+<h3>Pizza</h3>
+
+<p>Italiana</p>
+
+</div>
+
+<div class="category-card" onclick="filterCategory('Hamburguesas')">
+
+<div class="category-icon">🍔</div>
+
+<h3>Hamburguesas</h3>
+
+<p>Artesanales</p>
+
+</div>
+
+<div class="category-card" onclick="filterCategory('Tacos')">
+
+<div class="category-icon">🌮</div>
+
+<h3>Tacos</h3>
+
+<p>Mexicanos</p>
+
+</div>
+
+<div class="category-card" onclick="filterCategory('Sushi')">
+
+<div class="category-icon">🍣</div>
+
+<h3>Sushi</h3>
+
+<p>Japonés</p>
+
+</div>
+
+<div class="category-card" onclick="filterCategory('Carnes')">
+
+<div class="category-icon">🥩</div>
+
+<h3>Carnes</h3>
+
+<p>Premium</p>
+
+</div>
+
+<div class="category-card" onclick="filterCategory('Café')">
+
+<div class="category-icon">☕</div>
+
+<h3>Cafeterías</h3>
+
+<p>Especialidad</p>
+
+</div>
+
+<div class="category-card" onclick="filterCategory('Postres')">
+
+<div class="category-icon">🍰</div>
+
+<h3>Postres</h3>
+
+<p>Dulces</p>
+
+</div>
+
+<div class="category-card" onclick="filterCategory('Ensaladas')">
+
+<div class="category-icon">🥗</div>
+
+<h3>Ensaladas</h3>
+
+<p>Saludables</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<section class="featured-restaurant">
+
+    <div class="featured-overlay">
+
+        <div class="featured-content">
+
+            <span class="featured-badge">
+                ⭐ RESTAURANTE DE LA SEMANA
+            </span>
+
+            <h2>La Terraza Italiana</h2>
+
+            <div class="featured-rating">
+                ⭐⭐⭐⭐⭐ <span>4.9 (1,254 reseñas)</span>
+            </div>
+
+            <p>
+
+                Disfruta de auténtica cocina italiana preparada con ingredientes frescos.
+                Especialidad en pizzas artesanales, pastas, risottos y postres tradicionales.
+
+            </p>
+
+            <div class="featured-info">
+
+                <div>
+                    🍕
+                    <strong>Especialidad</strong>
+                    <span>Pizzas Artesanales</span>
+                </div>
+
+                <div>
+                    💰
+                    <strong>Precio</strong>
+                    <span>$$</span>
+                </div>
+
+                <div>
+                    📍
+                    <strong>Ubicación</strong>
+                    <span>Santa Fe</span>
+                </div>
+
+            </div>
+
+            <div class="featured-buttons">
+
+                <button class="btn-primary">
+
+                    Ver Restaurante
+
+                </button>
+
+                <button class="btn-outline">
+
+                    Ver Menú
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="popular-dishes">
+
+    <div class="container">
+
+        <span class="section-mini">
+            LOS MÁS PEDIDOS
+        </span>
+
+        <h2 class="section-title">
+            Platillos Populares
+        </h2>
+
+        <p class="section-description">
+            Descubre los platillos favoritos de nuestros usuarios.
+        </p>
+
+        <div class="dish-grid">
+
+            <div class="dish-card">
+
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80">
+
+                <div class="dish-info">
+
+                    <span class="dish-category">
+                        Italiana
+                    </span>
+
+                    <h3>Pizza Suprema</h3>
+
+                    <div class="dish-rating">
+
+                        ⭐⭐⭐⭐⭐
+
+                        <span>4.9</span>
+
+                    </div>
+
+                    <div class="dish-footer">
+
+                        <span class="price">$220</span>
+
+                        <button>❤</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="dish-card">
+
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80">
+
+                <div class="dish-info">
+
+                    <span class="dish-category">
+
+                        Americana
+
+                    </span>
+
+                    <h3>Hamburguesa BBQ</h3>
+
+                    <div class="dish-rating">
+
+                        ⭐⭐⭐⭐⭐
+
+                        <span>4.8</span>
+
+                    </div>
+
+                    <div class="dish-footer">
+
+                        <span class="price">$185</span>
+
+                        <button>❤</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="dish-card">
+
+                <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80">
+
+                <div class="dish-info">
+
+                    <span class="dish-category">
+
+                        Japonesa
+
+                    </span>
+
+                    <h3>Sushi Especial</h3>
+
+                    <div class="dish-rating">
+
+                        ⭐⭐⭐⭐⭐
+
+                        <span>5.0</span>
+
+                    </div>
+
+                    <div class="dish-footer">
+
+                        <span class="price">$260</span>
+
+                        <button>❤</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="dish-card">
+
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80">
+
+                <div class="dish-info">
+
+                    <span class="dish-category">
+
+                        Mexicana
+
+                    </span>
+
+                    <h3>Tacos al Pastor</h3>
+
+                    <div class="dish-rating">
+
+                        ⭐⭐⭐⭐⭐
+
+                        <span>4.9</span>
+
+                    </div>
+
+                    <div class="dish-footer">
+
+                        <span class="price">$140</span>
+
+                        <button>❤</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="tips-section">
+
+    <div class="container">
+
+        <span class="section-mini">
+            CONSEJO DEL DÍA
+        </span>
+
+        <h2 class="section-title">
+            👨‍🍳 Consejo Gastronómico
+        </h2>
+
+        <div class="tip-card">
+
+            <div class="tip-icon">
+                💡
+            </div>
+
+            <div class="tip-content">
+
+                <h3 id="tipTitle">
+                    ¿Sabías que...?
+                </h3>
+
+                <p id="tipText">
+
+                    Un buen maridaje puede mejorar notablemente el sabor de un platillo.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="tips-section">
+
+    <div class="container">
+
+        <span class="section-mini">
+            CONSEJOS GASTRONÓMICOS
+        </span>
+
+        <h2 class="section-title">
+            👨‍🍳 Recomendaciones Inteligentes
+        </h2>
+
+        <p class="section-description">
+            Aprende qué alimentos combinan mejor, descubre recomendaciones del chef
+            y evita mezclas que pueden afectar la experiencia gastronómica.
+        </p>
+
+        <div class="tips-grid">
+
+            <!-- Consejo -->
+
+            <div class="tip-card">
+
+                <div class="tip-header">
+
+                    💡 Consejo del Chef
+
+                </div>
+
+                <h3 id="chefTitle">
+
+                    Consejo
+
+                </h3>
+
+                <p id="chefText">
+
+                    Texto
+
+                </p>
+
+            </div>
+
+            <!-- Recomendación -->
+
+            <div class="tip-card recommend">
+
+                <div class="tip-header">
+
+                    ✅ Combina Perfectamente
+
+                </div>
+
+                <div id="goodCombo">
+
+                </div>
+
+            </div>
+
+            <!-- Evitar -->
+
+            <div class="tip-card warning">
+
+                <div class="tip-header">
+
+                    ⚠ Evita Combinar
+
+                </div>
+
+                <div id="badCombo">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+      <div class="hero-inner">
+        <p class="hero-tag">Descubre · Explora · Opina</p>
+        <h1 class="hero-title">Encuentra tu próximo<br><em>restaurante favorito</em></h1>
+        <p class="hero-sub">Menús organizados, reseñas reales y calificaciones de la comunidad en un solo lugar.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('restaurants')">Ver restaurantes</button>
+          <button class="btn-outline" onclick="showPage('register')">Crear cuenta</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-n">12</span><span class="stat-l">Restaurantes</span></div>
+          <div class="stat"><span class="stat-n">340</span><span class="stat-l">Reseñas</span></div>
+          <div class="stat"><span class="stat-n">4.6★</span><span class="stat-l">Promedio</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-eye">Lo más visitado</p>
+        <h2 class="section-title">Restaurantes destacados</h2>
+        <section class="section">
+
+<div class="container">
+
+<h2 class="section-title">
+
+🍕 Platillos Populares
+
+</h2>
+
+<div class="popular-food">
+
+<div class="food-card">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80">
+
+<h3>Pizza Italiana</h3>
+
+<p>
+Masa artesanal con queso mozzarella.
+</p>
+
+</div>
+
+<div class="food-card">
+
+<img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=900&q=80">
+
+<h3>Hamburguesa</h3>
+
+<p>
+Carne premium con papas.
+</p>
+
+</div>
+
+<div class="food-card">
+
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80">
+
+<h3>Tacos</h3>
+
+<p>
+Los favoritos de nuestros usuarios.
+</p>
+
+</div>
+
+<div class="food-card">
+
+<img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80">
+
+<h3>Sushi</h3>
+
+<p>
+Preparado al momento.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+        <div class="restaurant-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container how-grid">
+        <div class="how-text">
+          <p class="section-eye">¿Cómo funciona?</p>
+          <h2 class="section-title">Simple y directo</h2>
+          <div class="steps">
+            <div class="step"><span class="step-n">1</span><div><strong>Explora restaurantes</strong><p>Navega entre decenas de opciones organizadas por categoría.</p></div></div>
+            <div class="step"><span class="step-n">2</span><div><strong>Revisa el menú</strong><p>Consulta platillos con precios actualizados, organizados por sección.</p></div></div>
+            <div class="step"><span class="step-n">3</span><div><strong>Lee y escribe reseñas</strong><p>Conoce la opinión de otros y comparte la tuya.</p></div></div>
+          </div>
+        </div>
+        <div class="how-img">
+          <div class="mock-card">
+            <div class="mock-stars">★★★★★</div>
+            <p class="mock-quote">"La mejor pasta de la ciudad, ambiente increíble y precios justos."</p>
+            <span class="mock-author">— Denisee G.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LISTADO DE RESTAURANTES -->
+  <div id="page-restaurants" class="page">
+    <div class="page-hero-sm">
+      <div class="container">
+        <h1 class="page-title">Restaurantes</h1>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Buscar restaurante o categoría…" oninput="filterRestaurants()">
+        </div>
+        <div class="filter-chips" id="filterChips"></div>
+      </div>
+    </div>
+    <div class="container" style="padding-top:2rem;padding-bottom:3rem">
+      <div class="restaurant-grid" id="restaurantGrid"></div>
+    </div>
+  </div>
+
+  <!-- DETALLE DE RESTAURANTE -->
+  <div id="page-detail" class="page">
+    <div class="detail-hero" id="detailHero">
+      <div class="container">
+        <button class="back-btn" onclick="showPage('restaurants')">← Volver</button>
+        <div class="detail-header">
+          <div>
+            <div class="detail-badges" id="detailBadges"></div>
+            <h1 class="detail-name" id="detailName"></h1>
+            <p class="detail-desc" id="detailDesc"></p>
+          </div>
+          <div class="detail-rating-box">
+            <span class="big-rating" id="detailRating"></span>
+            <span class="big-stars" id="detailStars"></span>
+            <span class="rating-count" id="detailCount"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container detail-body">
+      <!-- Menú -->
+      <div class="detail-main">
+        <h2 class="block-title">Menú</h2>
+        <div class="menu-tabs" id="menuTabs"></div>
+        <div class="menu-list" id="menuList"></div>
+      </div>
+
+      <!-- Reseñas -->
+      <div class="detail-side">
+        <h2 class="block-title">Reseñas</h2>
+
+        <!-- Formulario (solo si hay sesión) -->
+        <div id="reviewFormWrap"></div>
+
+        <!-- Lista -->
+        <div class="reviews-stack" id="reviewsStack"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="page-login" class="page page-auth">
+    <div class="auth-card">
+      <h2 class="auth-title">Iniciar sesión</h2>
+      <p class="auth-sub">¿No tienes cuenta? <a onclick="showPage('register')">Regístrate</a></p>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" id="loginEmail" placeholder="correo@ejemplo.com">
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" id="loginPassword" placeholder="••••••••">
+      </div>
+      <p class="auth-msg" id="loginMsg"></p>
+      <button class="btn-primary full" onclick="login()">Entrar</button>
+    </div>
+  </div>
+
+  <!-- REGISTRO -->
+  <div id="page-register" class="page page-auth">
+    <div class="auth-card">
+      <h2 class="auth-title">Crear cuenta</h2>
+      <p class="auth-sub">¿Ya tienes cuenta? <a onclick="showPage('login')">Inicia sesión</a></p>
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input type="text" id="regName" placeholder="Tu nombre">
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" id="regEmail" placeholder="correo@ejemplo.com">
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres">
+      </div>
+      <p class="auth-msg" id="regMsg"></p>
+      <button class="btn-primary full" onclick="register()">Crear cuenta</button>
+    </div>
+  </div>
+
+  <div id="page-admin" class="page">
+    <div class="page-hero-sm">
+      <div class="container">
+        <h1 class="page-title">Panel de Administrador</h1>
+        <p style="color:#9A9080;font-size:14px">Gestiona restaurantes, menús y platillos</p>
+      </div>
+    </div>
+
+    <div class="container" style="padding:2rem 2rem 4rem">
+
+      <!-- Tabs del admin -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('restaurantes')">Restaurantes</button>
+        <button class="admin-tab" onclick="switchAdminTab('platillos')">Platillos</button>
+      </div>
+
+      <!-- ── SECCIÓN: Restaurantes ── -->
+      <div id="admin-restaurantes" class="admin-section">
+        <div class="admin-toolbar">
+          <h2 class="block-title" style="margin:0">Restaurantes</h2>
+          <button class="btn-sm" onclick="abrirModalRestaurante()">+ Agregar restaurante</button>
+        </div>
+        <div id="adminRestList"></div>
+      </div>
+
+      <!-- ── SECCIÓN: Platillos ── -->
+      <div id="admin-platillos" class="admin-section hidden">
+        <div class="admin-toolbar">
+          <h2 class="block-title" style="margin:0">Platillos</h2>
+          <div style="display:flex;gap:.5rem;align-items:center">
+            <select id="adminRestSelect" onchange="cargarPlatillosAdmin()" class="select-sm">
+              <option value="">— Selecciona restaurante —</option>
+            </select>
+            <button class="btn-sm" onclick="abrirModalPlatillo()">+ Agregar platillo</button>
+          </div>
+        </div>
+        <div id="adminPlatList"></div>
+      </div>
+    </div>
+
+    <!-- MODAL Restaurante -->
+    <div id="modalRestaurante" class="modal-overlay hidden">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3 id="modalRestTitulo">Nuevo restaurante</h3>
+          <button class="modal-close" onclick="cerrarModal('modalRestaurante')">✕</button>
+        </div>
+        <input type="hidden" id="restId">
+        <div class="form-grid">
+          <div class="form-group"><label>Nombre *</label><input id="restNombre" placeholder="Ej. La Lumbre"></div>
+          <div class="form-group"><label>Categoría *</label>
+            <select id="restCategoria">
+              <option>Mexicana</option><option>Italiana</option><option>Mariscos</option>
+              <option>Japonesa</option><option>Carnes</option><option>Vegetariana</option><option>Otra</option>
+            </select>
+          </div>
+          <div class="form-group span2"><label>Descripción</label><textarea id="restDesc" rows="2"></textarea></div>
+          <div class="form-group"><label>Emoji</label><input id="restEmoji" placeholder="🍕"></div>
+          <div class="form-group"><label>Color (hex)</label><input id="restColor" placeholder="#1A2A3A" type="color" value="#1A2A3A"></div>
+          <div class="form-group"><label>Rango de precio</label>
+            <select id="restPrecio"><option>$</option><option selected>$$</option><option>$$$</option><option>$$$$</option></select>
+          </div>
+          <div class="form-group"><label>Teléfono</label><input id="restTel" placeholder="55 1234 5678"></div>
+          <div class="form-group span2"><label>Dirección</label><input id="restDir" placeholder="Av. Ejemplo 123"></div>
+        </div>
+        <p class="form-err" id="restErr"></p>
+        <div class="modal-foot">
+          <button class="btn-sm btn-sm-ghost" onclick="cerrarModal('modalRestaurante')">Cancelar</button>
+          <button class="btn-sm" onclick="guardarRestaurante()">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL Platillo -->
+    <div id="modalPlatillo" class="modal-overlay hidden">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3 id="modalPlatTitulo">Nuevo platillo</h3>
+          <button class="modal-close" onclick="cerrarModal('modalPlatillo')">✕</button>
+        </div>
+        <input type="hidden" id="platId">
+        <div class="form-grid">
+          <div class="form-group span2"><label>Nombre *</label><input id="platNombre" placeholder="Ej. Tacos de canasta"></div>
+          <div class="form-group span2"><label>Descripción</label><textarea id="platDesc" rows="2"></textarea></div>
+          <div class="form-group"><label>Precio (MXN) *</label><input id="platPrecio" type="number" min="1" placeholder="150"></div>
+          <div class="form-group"><label>Categoría del menú *</label>
+            <select id="platCategoria"></select>
+          </div>
+        </div>
+        <p class="form-err" id="platErr"></p>
+        <div class="modal-foot">
+          <button class="btn-sm btn-sm-ghost" onclick="cerrarModal('modalPlatillo')">Cancelar</button>
+          <button class="btn-sm" onclick="guardarPlatillo()">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /page-admin -->
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="nav-brand">🍽 RestaurantApp</span>
+      <p>Proyecto académico · UAM Cuajimalpa · 2025</p>
+      <p>Denisee Garcia Zuñiga · David Alejandro Pérez Cruces</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
